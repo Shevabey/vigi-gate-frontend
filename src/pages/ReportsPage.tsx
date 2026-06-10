@@ -20,7 +20,7 @@ import {
   BarChart3,
 } from "lucide-react";
 import { dashboardApi } from "../api/dashboardApi";
-import { reportApi } from "../api/reportApi";
+import { buildLocalSummary } from "../utils/summaryUtils";
 import type { DashboardStatistics, SummaryResponse } from "../types";
 import SummaryCard from "../components/reports/SummaryCard";
 import Loading from "../components/shared/Loading";
@@ -44,9 +44,9 @@ export default function ReportsPage() {
     setGenerating(true);
     setSummary(null);
     try {
-      const result = await reportApi.generateSummary();
+      const result = buildLocalSummary(stats);
       setSummary(result);
-      toast.success("Report generated");
+      toast.success("Summary generated locally");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Generation failed");
     } finally {
@@ -62,7 +62,7 @@ export default function ReportsPage() {
           AI Security Report
         </h1>
         <p className="text-xs text-text-muted mt-0.5">
-          Powered by OpenRouter — DeepSeek Chat
+          Generated locally from frontend visitor statistics
         </p>
       </div>
 
