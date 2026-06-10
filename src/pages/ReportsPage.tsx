@@ -41,17 +41,10 @@ export default function ReportsPage() {
   }, []);
 
   const handleGenerate = async () => {
-    if (!stats) return;
     setGenerating(true);
     setSummary(null);
     try {
-      const result = await reportApi.generateSummary({
-        totalVisitors: stats.totalVisitors,
-        greenVisitors: stats.greenVisitors,
-        yellowVisitors: stats.yellowVisitors,
-        redVisitors: stats.redVisitors,
-        activeVisitors: stats.activeVisitors,
-      });
+      const result = await reportApi.generateSummary();
       setSummary(result);
       toast.success("Report generated");
     } catch (e) {
@@ -133,7 +126,7 @@ export default function ReportsPage() {
       {/* Generate Button */}
       <button
         onClick={handleGenerate}
-        disabled={generating || loadStats || !stats}
+        disabled={generating}
         className="w-full flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl
           bg-accent hover:bg-accent-dim text-white font-medium
           transition-all disabled:opacity-50 disabled:cursor-not-allowed

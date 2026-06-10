@@ -9,20 +9,17 @@
 // =============================================================
 
 import axiosInstance from './axiosInstance';
-import type { ApiResponse, SummaryRequest, SummaryResponse } from '../types';
+import type { ApiResponse, SummaryResponse } from '../types';
 
 export const reportApi = {
   /**
-   * Sends visitor statistics to the backend which forwards
-   * them to OpenRouter (DeepSeek Chat) for AI summarization.
-   *
-   * Returns three structured sections:
-   *   executiveSummary, riskObservation, recommendation
+   * Requests the daily AI summary from the backend.
+   * The backend loads today's visitor records and returns
+   * both narrative and structured report data.
    */
-  generateSummary: async (request: SummaryRequest): Promise<SummaryResponse> => {
+  generateSummary: async (): Promise<SummaryResponse> => {
     const response = await axiosInstance.post<ApiResponse<SummaryResponse>>(
-      '/reports/summary',
-      request
+      '/reports/summary/daily'
     );
     return response.data.data;
   },
